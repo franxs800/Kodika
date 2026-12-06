@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+dist/
+kodika.sqlite
+kodika.sqlite-shm
+kodika.sqlite-wal
+work/*.sqlite
+work/*.sqlite-shm
+work/*.sqlite-wal
