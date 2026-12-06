@@ -7,7 +7,7 @@ import './styles.css';
 const roles={admin:'Администратор',teacher:'Учитель',student:'Ученик'};
 const nav={admin:[['overview','Обзор','◫'],['users','Пользователи','♙'],['courses','Курсы','▤'],['groups','Группы','⌘'],['schedule','Расписание','▦'],['journal','Журнал','☷']],teacher:[['overview','Главная','◫'],['journal','Журнал','☷'],['homework','Задания','✳'],['schedule','Расписание','▦']],student:[['overview','Мой кабинет','◫'],['courses','Мои курсы','▤'],['homework','Задания','✳'],['schedule','Расписание','▦'],['progress','Мой прогресс','↗']]};
 const date=d=>d?new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(d)):'—';
-async function api(path,method='GET',data){const r=await fetch('/api'+path,{method,headers:{'Content-Type':'application/json'},credentials:'include',...(data?{body:JSON.stringify(data)}:{})});const b=await r.json();if(!r.ok)throw Error(b.error||'Не удалось выполнить запрос');return b}
+async function api(path,method='GET',data){const r=await fetch('/api'+path,{method,headers:{'Content-Type':'application/json','Accept':'application/json'},credentials:'include',...(data?{body:JSON.stringify(data)}:{})});const raw=await r.text();let b;try{b=JSON.parse(raw)}catch{throw Error('Не удалось связаться с API. Запустите проект командой pnpm run dev и откройте адрес Vite из терминала.')}if(!r.ok)throw Error(b.error||'Не удалось выполнить запрос');return b}
 
 function App(){
  const [user,U]=useState(null),[data,D]=useState(null),[loading,L]=useState(true),[tab,T]=useState('overview'),[toast,N]=useState(''),[modal,M]=useState(null),[busy,B]=useState(false);
